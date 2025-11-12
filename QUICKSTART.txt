@@ -1,0 +1,150 @@
+╔═══════════════════════════════════════════════════════════════════════════╗
+║                   JavaFX KLASĖS VALDYMO SISTEMA                           ║
+║                         GREITAS STARTAS                                   ║
+╚═══════════════════════════════════════════════════════════════════════════╝
+
+⚠️  SVARBU: "Connection refused" = SERVERIS NEVEIKIA!
+
+┌───────────────────────────────────────────────────────────────────────────┐
+│  PALEIDIMO TVARKA (privaloma!)                                            │
+└───────────────────────────────────────────────────────────────────────────┘
+
+    [1] SERVERIS     →  Pirmas! Palaukite kol pasileido
+          ↓
+    [2] MOKYTOJAS    →  Antras
+          ↓
+    [3] MOKINIAI     →  Trečias, ketvirtas, penktas...
+
+
+┌───────────────────────────────────────────────────────────────────────────┐
+│  LINUX / MAC                                                              │
+└───────────────────────────────────────────────────────────────────────────┘
+
+  Terminalas 1 (Serveris):
+  ┌─────────────────────────────────────────┐
+  │ ./run-server.sh                         │
+  │                                         │
+  │ Laukite: "Serveris veikia porte: 8887" │
+  └─────────────────────────────────────────┘
+
+  Terminalas 2 (Mokytojas):
+  ┌─────────────────────────────────────────┐
+  │ ./run-teacher.sh                        │
+  │                                         │
+  │ Prisijungti: localhost:8887             │
+  └─────────────────────────────────────────┘
+
+  Terminalas 3+ (Mokiniai):
+  ┌─────────────────────────────────────────┐
+  │ ./run-student.sh                        │
+  │                                         │
+  │ Vardas: Mokinys1                        │
+  │ Serveris: localhost:8887                │
+  └─────────────────────────────────────────┘
+
+
+┌───────────────────────────────────────────────────────────────────────────┐
+│  WINDOWS                                                                  │
+└───────────────────────────────────────────────────────────────────────────┘
+
+  CMD 1 (Serveris):
+  ┌─────────────────────────────────────────┐
+  │ run-server.bat                          │
+  │                                         │
+  │ Laukite: "Serveris veikia porte: 8887" │
+  └─────────────────────────────────────────┘
+
+  CMD 2 (Mokytojas):
+  ┌─────────────────────────────────────────┐
+  │ run-teacher.bat                         │
+  │                                         │
+  │ Prisijungti: localhost:8887             │
+  └─────────────────────────────────────────┘
+
+  CMD 3+ (Mokiniai):
+  ┌─────────────────────────────────────────┐
+  │ run-student.bat                         │
+  │                                         │
+  │ Vardas: Mokinys1                        │
+  │ Serveris: localhost:8887                │
+  └─────────────────────────────────────────┘
+
+
+┌───────────────────────────────────────────────────────────────────────────┐
+│  KOMPILIAVIMAS (tik pirmą kartą)                                         │
+└───────────────────────────────────────────────────────────────────────────┘
+
+  mvn clean install
+
+  Jei nepavyksta (tinklo klaida), bandykite dar kartą:
+  mvn clean install -U
+
+
+┌───────────────────────────────────────────────────────────────────────────┐
+│  PROBLEMŲ SPRENDIMAS                                                      │
+└───────────────────────────────────────────────────────────────────────────┘
+
+  ❌ "Connection refused"
+     → Serveris neveikia! Paleiskite serverį pirma!
+
+  ❌ Mokytojas nemato mokinių
+     → Patikrinkite ar:
+       - Serveris veikia
+       - Mokinys paspaudė "Prisijungti"
+       - Mokytojas paspaudė "Prisijungti"
+
+  ❌ Maven klaida
+     → Patikrinkite interneto ryšį
+     → Bandykite: mvn clean install -U
+
+  ❌ JavaFX klaida
+     → Patikrinkite Java versiją: java -version (reikia 17+)
+     → Naudokite: mvn javafx:run (NE java -jar)
+
+
+┌───────────────────────────────────────────────────────────────────────────┐
+│  PATIKRINTI AR VEIKIA SERVERIS                                           │
+└───────────────────────────────────────────────────────────────────────────┘
+
+  Linux/Mac:
+    lsof -i :8887
+
+  Windows:
+    netstat -an | findstr 8887
+
+  Turėtumėte matyti: LISTEN arba LISTENING
+
+
+┌───────────────────────────────────────────────────────────────────────────┐
+│  KELI KOMPIUTERIAI (LAN)                                                 │
+└───────────────────────────────────────────────────────────────────────────┘
+
+  1. Serverį paleiskite vieneme kompiuteryje
+
+  2. Sužinokite serverio IP:
+     Windows: ipconfig
+     Linux:   ip addr
+
+  3. Naudokite tą IP mokiniams/mokytojui:
+     Pavyzdys: 192.168.1.100:8887
+
+
+┌───────────────────────────────────────────────────────────────────────────┐
+│  PAGALBA                                                                  │
+└───────────────────────────────────────────────────────────────────────────┘
+
+  Detalesnė informacija:
+    README.md         - Pilna dokumentacija
+    PALEIDIMAS.md     - Išsamus paleidimo vadovas
+
+  Automatiniai skriptai (Linux/Mac):
+    ./check-and-start.sh            - Patikrinti sistemą
+    ./start-server-background.sh    - Paleisti serverį fone
+    ./stop-server.sh                - Sustabdyti serverį
+
+
+═══════════════════════════════════════════════════════════════════════════
+
+Sekmes! 🎓
+
+═══════════════════════════════════════════════════════════════════════════

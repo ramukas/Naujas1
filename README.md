@@ -47,19 +47,57 @@
 └── README.md                    # Šis failas
 ```
 
+## ⚠️ LABAI SVARBU - PERSKAITYKITE PIRMA!
+
+**Klaida "Connection refused" reiškia, kad SERVERIS NEVEIKIA!**
+
+### Paleidimo Tvarka (BŪTINA!):
+```
+1. PIRMAS  → Serveris (palaukite kol pasileido)
+2. ANTRAS  → Mokytojas
+3. TREČIAS → Mokiniai
+```
+
+**📖 Išsamus vadovas:** [PALEIDIMAS.md](PALEIDIMAS.md)
+
+---
+
+## 🚀 Greitas Startas
+
+### Automatinis būdas (Linux/Mac):
+
+```bash
+# Patikrinti sistemą
+./check-and-start.sh
+
+# Paleisti serverį fone
+./start-server-background.sh
+
+# Paleisti mokytoją (naujame terminale)
+./run-teacher.sh
+
+# Paleisti mokinį (naujame terminale)
+./run-student.sh
+```
+
+### Windows arba Rankinis būdas:
+
 ## Paleidimas
 
-### 1. Kompiliavimas
-
-Pirmiausia sukompiliuokite projektą:
+### 1. Kompiliavimas (tik pirmą kartą)
 
 ```bash
 mvn clean install
 ```
 
-### 2. Serverio Paleidimas
+Jei gaunate tinklo klaidas, bandykite dar kartą:
+```bash
+mvn clean install -U
+```
 
-Serveris turi būti paleistas PIRMAS, prieš paleidžiant mokytoją ar mokinius.
+### 2. Serverio Paleidimas ⚠️ PIRMAS!
+
+**Serveris BŪTINAI turi būti paleistas PIRMAS!**
 
 **Linux/Mac:**
 ```bash
@@ -77,7 +115,14 @@ run-server.bat
 mvn exec:java -Dexec.mainClass="com.classroom.ClassroomServer" -Dexec.args="8887"
 ```
 
-Serveris paleistas porte **8887**.
+⏰ **PALAUKITE** kol pamatysite:
+```
+[main] INFO com.classroom.ClassroomServer - Serveris veikia porte: 8887
+```
+
+✅ Tik dabar galite paleisti mokytoją ir mokinius!
+
+Serveris veikia porte **8887**.
 
 ### 3. Mokytojo Aplikacijos Paleidimas
 
@@ -179,12 +224,33 @@ Naudokite `localhost:8887` kaip serverio adresą.
 
 ## Troubleshooting
 
-### Problema: "Cannot connect to server"
+### ❌ Problema: "Connection refused" arba "Cannot connect to server"
 
-**Sprendimas:**
-- Patikrinkite ar serveris paleistas
-- Patikrinkite ar teisingas serverio adresas
-- Patikrinkite ar neblokuoja firewall
+**PRIEŽASTIS:** Serveris NEVEIKIA arba nepasileido!
+
+**SPRENDIMAS:**
+
+1. **Patikrinkite ar serveris paleistas:**
+   - Turėtumėte matyti atskirą terminalo langą su serveriu
+   - Tame lange turi būti: `Serveris veikia porte: 8887`
+
+2. **Jei serveris neveikia - paleiskite jį:**
+   ```bash
+   ./run-server.sh        # Linux/Mac
+   run-server.bat         # Windows
+   ```
+
+3. **Palaukite 3-5 sekundes** kol serveris visiškai pasileido
+
+4. **Tik tada** paleiskite mokytoją/mokinius
+
+5. **Mokinio/Mokytojo aplikacijoje:**
+   - Įveskite: `localhost:8887` (jei tame pačiame kompiuteryje)
+   - Spauskite "Prisijungti"
+
+6. **Patikrinkite ar neblokuoja firewall:**
+   - Linux: `sudo ufw allow 8887/tcp`
+   - Windows: Windows Defender Firewall → Allow port 8887
 
 ### Problema: "JavaFX runtime components are missing"
 
